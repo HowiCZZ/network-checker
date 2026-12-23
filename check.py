@@ -1,3 +1,4 @@
+from datetime import datetime
 import subprocess
 
 with open("hosts.txt", encoding="utf-8") as f:
@@ -15,3 +16,5 @@ for host in hosts:
     )
     status = "UP" if "TTL=" in result.stdout else "NO REPLY"
     print(f"{host}: {status}")
+    with open("results.txt", "a", encoding="utf-8") as log:
+        log.write(f"{datetime.now():%Y-%m-%d %H:%M} {host}: {status}\n")
