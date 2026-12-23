@@ -1,9 +1,17 @@
 import subprocess
 
-hosts = ["8.8.8.8", "1.1.1.1", "github.com"]
+with open("hosts.txt", encoding="utf-8") as f:
+    hosts = [
+        line.strip()
+        for line in f
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
 
 for host in hosts:
-    result = subprocess.run(["ping", "-4", "-n", "1", host],
-                            capture_output=True, text=True)
+    result = subprocess.run(
+        ["ping", "-4", "-n", "1", host],
+        capture_output=True,
+        text=True,
+    )
     status = "UP" if "TTL=" in result.stdout else "NO REPLY"
     print(f"{host}: {status}")
